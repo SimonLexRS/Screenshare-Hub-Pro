@@ -5,8 +5,11 @@ Este repositorio distribuye el **instalador Linux** (binario cerrado). No incluy
 
 [Último release](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/latest)
 
-## Novedades v1.4.6
+## Novedades v1.4.7
 
+- **Transmisión más fluida y nítida**: vídeo H.264 (el que descodifica por hardware casi cualquier TV) con más caudal, sin congelarse al hacer scroll o reproducir vídeo.
+- **Mejor con wifi**: el hub recupera los paquetes perdidos y baja la calidad cuando la conexión de la TV no da abasto, en vez de congelarse.
+- **Diagnóstico**: la página Monitoreo del panel muestra códec, búfer, imágenes descartadas y pausas de cada TV.
 - **HTTP + HTTPS a la vez**: HTTP sigue siendo el acceso principal sin certificado; HTTPS (8443, certificado autofirmado) queda activo por defecto para presentar desde otros equipos.
 - **Más robusto**: un problema con el certificado ya no detiene el acceso por HTTP.
 - **Compartir pantalla**: corregido el error «getDisplayMedia must be called from a user gesture handler» (Safari y Firefox); cancelar el diálogo ya no gasta el PIN.
@@ -34,36 +37,36 @@ El instalador detecta la familia (`debian` vs `rhel`) y configura `apt`/`dnf`, `
 
 ## Descarga de archivos
 
-Archivos del release [v1.4.6](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/tag/v1.4.6):
+Archivos del release [v1.4.7](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/tag/v1.4.7):
 
-- [screenshare-hub-1.4.6-linux-x86_64.tar.gz](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.6/screenshare-hub-1.4.6-linux-x86_64.tar.gz)
-- [SHA256SUMS](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.6/SHA256SUMS)
+- [screenshare-hub-1.4.7-linux-x86_64.tar.gz](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.7/screenshare-hub-1.4.7-linux-x86_64.tar.gz)
+- [SHA256SUMS](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.7/SHA256SUMS)
 
 Con `curl`:
 
 ```bash
-curl -fL -O https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.6/screenshare-hub-1.4.6-linux-x86_64.tar.gz
-curl -fL -O https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.6/SHA256SUMS
+curl -fL -O https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.7/screenshare-hub-1.4.7-linux-x86_64.tar.gz
+curl -fL -O https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.7/SHA256SUMS
 sha256sum -c SHA256SUMS
 ```
 
 Con `wget`:
 
 ```bash
-wget https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.6/screenshare-hub-1.4.6-linux-x86_64.tar.gz
-wget https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.6/SHA256SUMS
+wget https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.7/screenshare-hub-1.4.7-linux-x86_64.tar.gz
+wget https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.7/SHA256SUMS
 sha256sum -c SHA256SUMS
 ```
 
-También puedes bajarlos desde el navegador en la [página del release](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/tag/v1.4.6).
+También puedes bajarlos desde el navegador en la [página del release](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/tag/v1.4.7).
 
 ## Instalación
 
 Hace falta root. `install.sh` detecta Ubuntu/Debian (`apt`, `ufw`) o RHEL/Rocky/CentOS/AlmaLinux (`dnf`/`yum`, `firewalld`), instala el servicio systemd y abre los puertos.
 
 ```bash
-tar -xzf screenshare-hub-1.4.6-linux-x86_64.tar.gz
-cd screenshare-hub-1.4.6-linux-x86_64
+tar -xzf screenshare-hub-1.4.7-linux-x86_64.tar.gz
+cd screenshare-hub-1.4.7-linux-x86_64
 sudo ./install.sh
 ```
 
@@ -92,7 +95,7 @@ Rutas: binario en `/opt/elitech/screenshare-hub/`, datos y licencia en `/var/lib
 Desde `/admin` → **Sistema**: **Buscar actualizaciones** → **Actualizar ahora** (descarga, verifica SHA256 e instala). También puedes hacerlo a mano:
 
 ```bash
-sudo /opt/elitech/screenshare-hub/update.sh /ruta/screenshare-hub-1.4.6-linux-x86_64.tar.gz
+sudo /opt/elitech/screenshare-hub/update.sh /ruta/screenshare-hub-1.4.7-linux-x86_64.tar.gz
 ```
 
 El instalador y `update.sh` configuran sudoers para que el servicio pueda aplicar updates sin contraseña.
