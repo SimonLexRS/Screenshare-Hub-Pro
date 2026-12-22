@@ -5,12 +5,16 @@ Este repositorio distribuye el **instalador Linux** (binario cerrado). No incluy
 
 [Último release](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/latest)
 
-## Novedades v1.4.3
+## Novedades v1.4.4
 
-- **Acceso por empresa**: si tu correo pertenece a varias empresas en Elitech, indica el identificador de la empresa al entrar al panel admin.
-- **Permisos de administrador**: solo el administrador del cliente o un superadministrador puede usar el panel del Hub con su cuenta Elitech.
-- **Diagnóstico integrado**: el panel muestra y permite descargar eventos recientes de acceso, licencia y servicio.
-- **Acceso local de respaldo**: la contraseña admin de la instalación sigue disponible por separado.
+- **HTTP + HTTPS a la vez**: HTTP sigue siendo el acceso principal sin certificado; HTTPS (8443, certificado autofirmado) queda activo por defecto para presentar desde otros equipos.
+- **Más robusto**: un problema con el certificado ya no detiene el acceso por HTTP.
+- **Presentador**: aviso claro con enlace HTTPS cuando el navegador no permite capturar por HTTP; cancelar el diálogo ya no deja la TV ocupada.
+- **PIN y conexión**: la TV renueva el PIN sola al caducar y se corrigió una pérdida de candidatos ICE que podía impedir la conexión.
+- **TV**: ya no se queda en silencio sin ofrecer «Activar sonido», y el vídeo se ve en navegadores de TV antiguos.
+- **Panel admin**: el refresco automático ya no borra lo que estás escribiendo, y los errores se muestran.
+- **Instalador**: funciona en servidores sin `sudo` previo, activa HTTPS en instalaciones nuevas y corrige los permisos de los archivos.
+- **Actualizar ahora**: corregido el bloqueo que impedía actualizar desde el panel (ver [Actualizar](#actualizar)).
 
 ## Qué se licencia
 
@@ -29,36 +33,36 @@ El instalador detecta la familia (`debian` vs `rhel`) y configura `apt`/`dnf`, `
 
 ## Descarga de archivos
 
-Archivos del release [v1.4.3](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/tag/v1.4.3):
+Archivos del release [v1.4.4](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/tag/v1.4.4):
 
-- [screenshare-hub-1.4.3-linux-x86_64.tar.gz](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.3/screenshare-hub-1.4.3-linux-x86_64.tar.gz)
-- [SHA256SUMS](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.3/SHA256SUMS)
+- [screenshare-hub-1.4.4-linux-x86_64.tar.gz](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.4/screenshare-hub-1.4.4-linux-x86_64.tar.gz)
+- [SHA256SUMS](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.4/SHA256SUMS)
 
 Con `curl`:
 
 ```bash
-curl -fL -O https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.3/screenshare-hub-1.4.3-linux-x86_64.tar.gz
-curl -fL -O https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.3/SHA256SUMS
+curl -fL -O https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.4/screenshare-hub-1.4.4-linux-x86_64.tar.gz
+curl -fL -O https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.4/SHA256SUMS
 sha256sum -c SHA256SUMS
 ```
 
 Con `wget`:
 
 ```bash
-wget https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.3/screenshare-hub-1.4.3-linux-x86_64.tar.gz
-wget https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.3/SHA256SUMS
+wget https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.4/screenshare-hub-1.4.4-linux-x86_64.tar.gz
+wget https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.4/SHA256SUMS
 sha256sum -c SHA256SUMS
 ```
 
-También puedes bajarlos desde el navegador en la [página del release](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/tag/v1.4.3).
+También puedes bajarlos desde el navegador en la [página del release](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/tag/v1.4.4).
 
 ## Instalación
 
 Hace falta root. `install.sh` detecta Ubuntu/Debian (`apt`, `ufw`) o RHEL/Rocky/CentOS/AlmaLinux (`dnf`/`yum`, `firewalld`), instala el servicio systemd y abre los puertos.
 
 ```bash
-tar -xzf screenshare-hub-1.4.3-linux-x86_64.tar.gz
-cd screenshare-hub-1.4.3-linux-x86_64
+tar -xzf screenshare-hub-1.4.4-linux-x86_64.tar.gz
+cd screenshare-hub-1.4.4-linux-x86_64
 sudo ./install.sh
 ```
 
@@ -70,6 +74,14 @@ sudo systemctl status screenshare-hub
 
 Abre `http://<IP>/admin`, inicia sesión con tu cuenta Elitech y registra las TVs.
 
+| Uso | Dirección |
+|---|---|
+| TV | `http://<IP>/` |
+| Presentar desde otro equipo | `https://<IP>:8443/share` |
+| Administración | `http://<IP>/admin` |
+
+Chrome solo permite capturar la pantalla por HTTPS. El certificado es autofirmado: la primera vez, acepta el aviso del navegador.
+
 Rutas: binario en `/opt/elitech/screenshare-hub/`, datos y licencia en `/var/lib/elitech/screenshare-hub/`, config en `/etc/elitech/screenshare-hub.env`.
 
 ## Actualizar
@@ -77,15 +89,17 @@ Rutas: binario en `/opt/elitech/screenshare-hub/`, datos y licencia en `/var/lib
 Desde `/admin` → **Sistema**: **Buscar actualizaciones** → **Actualizar ahora** (descarga, verifica SHA256 e instala). También puedes hacerlo a mano:
 
 ```bash
-sudo /opt/elitech/screenshare-hub/update.sh /ruta/screenshare-hub-1.4.3-linux-x86_64.tar.gz
+sudo /opt/elitech/screenshare-hub/update.sh /ruta/screenshare-hub-1.4.4-linux-x86_64.tar.gz
 ```
 
 El instalador y `update.sh` configuran sudoers para que el servicio pueda aplicar updates sin contraseña.
 
-> **Migración desde v1.2.0/v1.3.0**: esas versiones no pueden autoactualizarse (el unit systemd usaba
-> `NoNewPrivileges`, que bloquea sudo). Actualiza **una vez a mano** descargando el tarball y ejecutando
-> `sudo ./install.sh` (conserva config, datos y licencia). A partir de v1.3.1 el botón **Actualizar ahora**
-> de `/admin` vuelve a funcionar.
+> **Si vienes de la v1.4.3 o anterior**: el botón **Actualizar ahora** puede fallar, porque el servicio
+> systemd de esas versiones bloqueaba `sudo`. Actualiza **una vez a mano**: descarga el tarball y ejecuta
+> `sudo ./install.sh` (conserva config, datos y licencia). Desde la v1.4.4 el botón vuelve a funcionar.
+>
+> La actualización respeta tu configuración: si HTTPS estaba desactivado, actívalo en
+> `/admin` → **Sistema** → **Red y puertos** para presentar desde otros equipos.
 
 ## Desinstalar
 
