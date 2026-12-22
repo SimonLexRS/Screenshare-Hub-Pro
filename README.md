@@ -5,7 +5,7 @@ Este repositorio distribuye el **instalador Linux** (binario cerrado). No incluy
 
 [Último release](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/latest)
 
-## Novedades v1.4.4
+## Novedades v1.4.5
 
 - **HTTP + HTTPS a la vez**: HTTP sigue siendo el acceso principal sin certificado; HTTPS (8443, certificado autofirmado) queda activo por defecto para presentar desde otros equipos.
 - **Más robusto**: un problema con el certificado ya no detiene el acceso por HTTP.
@@ -13,7 +13,7 @@ Este repositorio distribuye el **instalador Linux** (binario cerrado). No incluy
 - **PIN y conexión**: la TV renueva el PIN sola al caducar y se corrigió una pérdida de candidatos ICE que podía impedir la conexión.
 - **TV**: ya no se queda en silencio sin ofrecer «Activar sonido», y el vídeo se ve en navegadores de TV antiguos.
 - **Panel admin**: el refresco automático ya no borra lo que estás escribiendo, y los errores se muestran.
-- **Instalador**: funciona en servidores sin `sudo` previo, activa HTTPS en instalaciones nuevas y corrige los permisos de los archivos.
+- **Instalador**: ya no se detiene por repositorios ajenos con errores ni por tener el puerto 80 ocupado; funciona en servidores sin `sudo` previo, activa HTTPS en instalaciones nuevas y corrige los permisos de los archivos.
 - **Actualizar ahora**: corregido el bloqueo que impedía actualizar desde el panel (ver [Actualizar](#actualizar)).
 
 ## Qué se licencia
@@ -33,36 +33,36 @@ El instalador detecta la familia (`debian` vs `rhel`) y configura `apt`/`dnf`, `
 
 ## Descarga de archivos
 
-Archivos del release [v1.4.4](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/tag/v1.4.4):
+Archivos del release [v1.4.5](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/tag/v1.4.5):
 
-- [screenshare-hub-1.4.4-linux-x86_64.tar.gz](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.4/screenshare-hub-1.4.4-linux-x86_64.tar.gz)
-- [SHA256SUMS](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.4/SHA256SUMS)
+- [screenshare-hub-1.4.5-linux-x86_64.tar.gz](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.5/screenshare-hub-1.4.5-linux-x86_64.tar.gz)
+- [SHA256SUMS](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.5/SHA256SUMS)
 
 Con `curl`:
 
 ```bash
-curl -fL -O https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.4/screenshare-hub-1.4.4-linux-x86_64.tar.gz
-curl -fL -O https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.4/SHA256SUMS
+curl -fL -O https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.5/screenshare-hub-1.4.5-linux-x86_64.tar.gz
+curl -fL -O https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.5/SHA256SUMS
 sha256sum -c SHA256SUMS
 ```
 
 Con `wget`:
 
 ```bash
-wget https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.4/screenshare-hub-1.4.4-linux-x86_64.tar.gz
-wget https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.4/SHA256SUMS
+wget https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.5/screenshare-hub-1.4.5-linux-x86_64.tar.gz
+wget https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/download/v1.4.5/SHA256SUMS
 sha256sum -c SHA256SUMS
 ```
 
-También puedes bajarlos desde el navegador en la [página del release](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/tag/v1.4.4).
+También puedes bajarlos desde el navegador en la [página del release](https://github.com/SimonLexRS/Screenshare-Hub-Pro/releases/tag/v1.4.5).
 
 ## Instalación
 
 Hace falta root. `install.sh` detecta Ubuntu/Debian (`apt`, `ufw`) o RHEL/Rocky/CentOS/AlmaLinux (`dnf`/`yum`, `firewalld`), instala el servicio systemd y abre los puertos.
 
 ```bash
-tar -xzf screenshare-hub-1.4.4-linux-x86_64.tar.gz
-cd screenshare-hub-1.4.4-linux-x86_64
+tar -xzf screenshare-hub-1.4.5-linux-x86_64.tar.gz
+cd screenshare-hub-1.4.5-linux-x86_64
 sudo ./install.sh
 ```
 
@@ -82,6 +82,8 @@ Abre `http://<IP>/admin`, inicia sesión con tu cuenta Elitech y registra las TV
 
 Chrome solo permite capturar la pantalla por HTTPS. El certificado es autofirmado: la primera vez, acepta el aviso del navegador.
 
+**Si el servidor ya tiene una web en el puerto 80**, el instalador usa el **8080**: `http://<IP>:8080/` y `http://<IP>:8080/admin`. Para elegir otro puerto en una instalación nueva: `sudo HTTP_PORT=8090 ./install.sh`.
+
 Rutas: binario en `/opt/elitech/screenshare-hub/`, datos y licencia en `/var/lib/elitech/screenshare-hub/`, config en `/etc/elitech/screenshare-hub.env`.
 
 ## Actualizar
@@ -89,7 +91,7 @@ Rutas: binario en `/opt/elitech/screenshare-hub/`, datos y licencia en `/var/lib
 Desde `/admin` → **Sistema**: **Buscar actualizaciones** → **Actualizar ahora** (descarga, verifica SHA256 e instala). También puedes hacerlo a mano:
 
 ```bash
-sudo /opt/elitech/screenshare-hub/update.sh /ruta/screenshare-hub-1.4.4-linux-x86_64.tar.gz
+sudo /opt/elitech/screenshare-hub/update.sh /ruta/screenshare-hub-1.4.5-linux-x86_64.tar.gz
 ```
 
 El instalador y `update.sh` configuran sudoers para que el servicio pueda aplicar updates sin contraseña.
